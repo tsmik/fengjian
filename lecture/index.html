@@ -104,6 +104,7 @@ h3{font-size:var(--read);line-height:1.6;letter-spacing:1px;background:var(--cre
 .res .top a{min-height:44px;display:flex;align-items:center;color:var(--cream-text);white-space:nowrap}
 .none{padding:16px}
 @media (min-width:1000px){
+  :root{--read:calc(clamp(17px,1.5vw,18px) + var(--add))}
   #head{display:grid;grid-template-columns:180px minmax(0,1fr);background:none}
   #bar{height:56px;grid-template-columns:1fr;padding:0 16px}
   #back,#name{display:none}#brand{display:block;font-size:16px;letter-spacing:1px;white-space:nowrap}
@@ -126,6 +127,25 @@ h3{font-size:var(--read);line-height:1.6;letter-spacing:1px;background:var(--cre
   .home #main h2{font-size:calc(16px + var(--ui));margin-bottom:10px}.home section+section{margin-top:26px}
   .tiles{gap:12px}.t0 a,.t1 a{height:60px;font-size:calc(18px + var(--ui));letter-spacing:1px}.tiles a:hover{background:#faf6ee;border-color:#d3c7b1}
   .text{padding:20px 26px}.list{padding:16px 26px 12px}.row{grid-template-columns:calc(var(--read)*2) minmax(0,1fr)}
+}
+/* iPad 直拿 */
+@media (min-width:700px) and (max-width:999px){
+  :root{--read:calc(18px + var(--add))}
+  #bar{height:56px;padding:0 24px}#back{height:56px;font-size:16px}#name{font-size:18px}#size{top:6px;right:14px}
+  #find{padding:14px 24px}#jump{padding:6px 24px 0}#main{padding:0 24px 40px}
+  #tabs a,#jump{font-size:calc(16px + var(--ui))}
+  .note,.next,.chips,.res .top{font-size:calc(16px + var(--ui))}
+  #hero{display:block;font-size:36px;line-height:1.5;letter-spacing:8px;text-align:center;padding:3svh 0 2.5svh}
+  .home #name{visibility:hidden}
+  .home #main h2{font-size:calc(17px + var(--ui));line-height:24px;margin-bottom:12px}.home section+section{margin-top:3svh}
+  .tiles{gap:12px}.t0 a,.t1 a{height:clamp(60px,7svh,84px);font-size:calc(20px + var(--ui));letter-spacing:1px}
+  .text{padding:20px 26px}.list{padding:16px 24px 12px}
+}
+/* iPad 橫拿、較矮的筆電：首頁一個畫面看完 */
+@media (min-width:1000px) and (max-height:800px){
+  #hero{font-size:26px;letter-spacing:6px;padding:10px 0 6px}#hero br{display:none}
+  .home #main{padding-bottom:12px}.home #main h2{margin-bottom:6px;line-height:22px}.home section+section{margin-top:14px}
+  .tiles{gap:10px}.t0 a,.t1 a{height:clamp(44px,calc((100svh - 290px)/7),60px)}
 }
 </style>
 <div id="wrap"><nav id="side" aria-label="全部章節"></nav><main id="main" tabindex="-1"></main></div>
@@ -190,7 +210,7 @@ function measure(){document.documentElement.style.setProperty('--top',$('head').
 
 function home(){
   setHead(true,'風鑑學堂 面相講義');side('');q.value='';
-  main.innerHTML='<p id="hero" aria-hidden="true">風鑑學堂<br>面相講義</p>'+PN.map((t,p)=>`<section><h2>${t}</h2><div class="tiles t${p}">${part(p).map(tile).join('')}</div></section>`).join('');
+  main.innerHTML='<p id="hero" aria-hidden="true">風鑑學堂 <br>面相講義</p>'+PN.map((t,p)=>`<section><h2>${t}</h2><div class="tiles t${p}">${part(p).map(tile).join('')}</div></section>`).join('');
   document.title='風鑑學堂 面相講義';scrollTo(0,0);
 }
 function chapter(c,si,item){
