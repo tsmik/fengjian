@@ -105,6 +105,20 @@ h3.in{margin-top:0}.tt{color:var(--cream-text)}
 .ed .b{display:grid;gap:4px;align-content:start}.ed .q{grid-column:1/-1}
 #edbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--bg);border-top:1px solid var(--line);padding:10px 2px calc(10px + env(safe-area-inset-bottom));margin-top:12px}
 #edbar span{flex:1 1 auto;color:var(--soft);font-size:15px}#edbar #ok{background:var(--text);border-color:var(--text);color:#fff}
+.fm{position:relative;display:block;touch-action:manipulation}.fm img{width:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fbox{padding:6px;overflow:hidden;max-width:min(100%,calc((100svh - 190px)*.8));margin:0 auto}.adj .fm,.adj .pin{touch-action:none}
+.pin{position:absolute;width:32px;height:32px;margin:-16px;padding:0;border:0;background:none;color:var(--text);user-select:none;-webkit-user-select:none}
+.pin i,.mini i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--sel);border:1.5px solid #fff}
+.pin span{position:absolute;left:23px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;line-height:1.2;padding:1px 3px;border-radius:5px;background:#fffc}.pin.l span{left:auto;right:23px}
+.pin.on{z-index:2}.pin.on i{width:16px;height:16px;margin:-8px}.pin.on span{background:var(--sel);color:var(--sel-t);font-size:15px;padding:3px 7px}
+.adj .pin{cursor:grab}#mid{position:absolute;top:0;bottom:0;width:36px;margin-left:-18px;pointer-events:none}#mid b{position:absolute;bottom:0;left:0;width:36px;height:30px;pointer-events:auto;cursor:ew-resize;touch-action:none;text-align:center;line-height:30px;font-weight:400;font-size:16px;color:#8a6d3b}#mid::after{content:"";position:absolute;left:17px;top:0;bottom:28px;border-left:1.5px dashed #b59a6a}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.names button,.pad button,.maptool button,.up{min-height:42px;min-width:42px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--text);font-size:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.names [aria-pressed=true]{background:var(--sel);color:var(--sel-t);border-color:var(--sel)}
+.pad,.maptool{display:flex;align-items:center;gap:8px;margin:10px 0}.pad strong{font-weight:400;font-size:18px;flex:1}.lks{display:flex;gap:20px}.lk{display:flex;align-items:center;gap:8px;min-height:40px}.lk input{width:20px;height:20px}#mapok{background:var(--text);color:#fff}
+.mini{display:block;width:210px;padding:6px;margin-top:12px}.mini i{width:16px;height:16px;margin:-8px}
+@media (max-width:699px){.adjm #find,.adjm #tabs{display:none}.adjm #head::after{display:none}.adjm #main{padding-top:0}
+.adj{display:flex;flex-direction:column}.adj .mside{display:contents}.adj .names{order:-1;flex-wrap:nowrap;overflow-x:auto;margin:8px 0;scrollbar-width:none}.adj .names button{flex:none;min-height:44px}
+.adj .fbox{max-width:min(100%,calc((100svh - 314px)*.8))}.adj .note{order:3;margin:0}.adj .pad{margin:8px 0 4px}.adj .lk{min-height:34px}.adj .maptool{margin:4px 0}.adj .maptool>*{flex:1}}
 .hit{background:#fff8d5;box-shadow:0 0 0 8px #fff8d5}
 .note,.next,.chips,.res .top{font-size:calc(14px + var(--ui))}
 .note{color:var(--soft);padding:10px 4px 0;line-height:1.55}
@@ -149,6 +163,7 @@ h3.in{margin-top:0}.tt{color:var(--cream-text)}
   .tiles{gap:12px}.t0 a,.t1 a{height:60px;font-size:calc(18px + var(--ui));letter-spacing:1px}.tiles a:hover{background:#faf6ee;border-color:#d3c7b1}
   .text{padding:20px 26px}.list{padding:16px 26px 12px}.row{grid-template-columns:calc(var(--read)*2) minmax(0,1fr)}
 }
+@media (min-width:700px){.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);gap:20px}.fbox{width:100%;max-width:min(100%,calc((100svh - 110px)*.8))}.pin span{font-size:15px}}
 /* 寬螢幕：條文與搜尋結果兩欄並排 */
 @media (min-width:1560px){
   #main{max-width:1560px}.text{max-width:1160px}
@@ -254,7 +269,7 @@ function measure(){document.documentElement.style.setProperty('--top',$('head').
 
 function home(){
   setHead(true,'風鑑學堂');side('');q.value='';
-  main.innerHTML='<p id="hero" aria-hidden="true">風鑑學堂 <br>'+BK[bk].t+'</p>'+BK[bk].p.map((t,p)=>`<section><h2>${t}</h2><div class="tiles t${bk==='q'?0:p}">${part(p).map(tile).join('')}</div></section>`).join('');
+  main.innerHTML='<p id="hero" aria-hidden="true">風鑑學堂 <br>'+BK[bk].t+'</p>'+BK[bk].p.map((t,p)=>`<section><h2>${t}</h2><div class="tiles t${bk==='q'?0:p}">${part(p).map(tile).join('')}${p?'':`<a class="card" href="#map-${bk==='q'?'36':'m'}">臉圖</a>`}</div></section>`).join('');
   document.title='風鑑學堂 '+BK[bk].t;scrollTo(0,0);
 }
 function chapter(c,si,item){
@@ -275,7 +290,7 @@ function chapter(c,si,item){
   sub.innerHTML=`<h2>${nm(c.t)}</h2>`+c.s.map((x,i)=>`<a href="#${c.id}-${i+1}"${i===si?' aria-current="true"':''}>${esc(x.t)}</a>`+(i===si&&gs.length>1?`<div>${gs.filter(g=>g[0]!=='結語').map(([g,k])=>`<a href="#${c.id}-${si+1}-g${k}">${esc(g)}</a>`).join('')}</div>`:'')).join('');
   const L=C.filter(x=>x.k===bk),i=L.indexOf(c),a=L[i-1],z=L[i+1],hasG=gs.length>1;
   main.innerHTML=block(s,c,si)+(hasG&&MADE.has(c.id)?'<p class="note">「一般、女性、氣色」是為了方便查找加上的標示，條文和順序都照原文。</p>':'')
-    +`<div class="next">${a?`<a class="card" href="#${a.id}">‹ ${esc(a.t)}</a>`:'<span></span>'}${z?`<a class="card" href="#${z.id}">${esc(z.t)} ›</a>`:''}</div>`;
+    +mini(c,s)+`<div class="next">${a?`<a class="card" href="#${a.id}">‹ ${esc(a.t)}</a>`:'<span></span>'}${z?`<a class="card" href="#${z.id}">${esc(z.t)} ›</a>`:''}</div>`;
   measure();
   const el=item&&$(item);
   if(el){el.scrollIntoView();if(!/-g\d+$/.test(item))el.classList.add('hit')}else scrollTo(0,0);
@@ -317,6 +332,8 @@ $('find').addEventListener('submit',e=>{
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(ED)stopEdit();cur=null;
+  if(h==='map'||h.startsWith('map-')){const a=h.split('-');drawMap(a[1],a[2]||'');scrollTo(0,0);return}
+  adj=false;document.body.classList.remove('adjm');
   if(h==='todo'&&me){todo();measure();return}
   if(h==='home-q'||h==='home-m')bk=h[5];
   if(h==='search'){results(true);measure();return}
@@ -353,12 +370,13 @@ let me=null,fb=null,ED=null,cur=null,wantEdit=false,done=new Set(),dirty=loc.get
 const find=k=>{const [id,n]=k.split('-'),c=C.find(x=>x.id===id);return c&&c.s[n-1]};
 function apply(k,v){                       // v＝區塊陣列的 JSON；空字串＝還原原文
   if(k==='_done'){done=new Set(v?JSON.parse(v):[]);return}
+  if(k==='_map'||k==='_face'){loadMap(k,v);return}
   const s=find(k);if(s)s.b=v?JSON.parse(v):ORIG[k];
 }
 const say=m=>{const e=$('said');if(e)e.textContent=m};
 function put(k,v){
   v=Array.isArray(v)?JSON.stringify(v):v;
-  apply(k,v);if(k!=='_done')reindex();
+  apply(k,v);if(k[0]!=='_')reindex();
   dirty[k]=v;const kept=loc.set('lecture-dirty',dirty);
   say('儲存中……');flush(kept);
 }
@@ -377,8 +395,8 @@ const open_=()=>C.flatMap(c=>c.s.flatMap((s,si)=>s.b.flatMap(b=>(b.q||[]).filter
 let mode='';
 function editBtn(m){
   if(m!=null)mode=m;
-  const b=$('edit');b.hidden=!mode||!!ED;
-  b.textContent=mode==='chap'?'編輯':me?'校對 '+open_().length:'登入';
+  const b=$('edit');b.hidden=!mode||!!ED||(mode==='map'&&adj);
+  b.textContent=mode==='chap'?'編輯':mode==='map'?'調整':me?'校對 '+open_().length:'登入';
 }
 function todo(){
   const L=open_().sort((a,b)=>a.q[0]<b.q[0]?-1:1);
@@ -446,7 +464,7 @@ $('edit').addEventListener('click',()=>{
     if(!fb){wantEdit=true;$('edit').textContent='載入中';return}
     wantEdit=true;fb.login().catch(err=>{wantEdit=false;if(!/closed|cancel/.test(err.code||''))alert('登入沒有成功：'+(err.code||err.message))});return;
   }
-  if(mode==='chap')startEdit();else location.hash='todo';
+  if(mode==='chap')startEdit();else if(mode==='map'){adj=true;drawMap()}else location.hash='todo';
 });
 async function boot(){
   const v='https://www.gstatic.com/firebasejs/10.12.0/firebase-';
@@ -461,10 +479,102 @@ async function boot(){
     catch(e){console.warn(e);wantEdit=false;alert('讀不到之前改過的內容，先不開放編輯，請重新整理再試。');return}
     me=u;Object.entries(dirty).forEach(([k,v])=>apply(k,v));reindex();if(Object.keys(dirty).length)flush();
     const y=scrollY,w=wantEdit;wantEdit=false;route();if(!w)scrollTo(0,y);
-    if(w&&mode==='chap')startEdit();
+    if(w&&mode==='chap')startEdit();if(w&&mode==='map'){adj=true;drawMap()}
   });
 }
 addEventListener('load',()=>setTimeout(()=>boot().catch(e=>{console.warn('登入功能沒有載入',e);if(wantEdit){wantEdit=false;editBtn()}}),300));
+
+// ===== 臉圖：標籤可以拖，位置記在自己的 users/{uid}/lecture/_map（底圖在 _face）=====
+const FACE0='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" fill="none" stroke="#8d8273" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect width="600" height="760" fill="#fff" stroke="none"/><path d="M104 330C88 170 170 58 300 58s212 112 196 272" stroke="#c9bfae"/><path d="M110 322C108 210 150 160 214 150c52-9 120-9 172 0 64 10 106 60 104 172" stroke="#c9bfae" stroke-dasharray="3 9"/><path d="M110 322c-2 92 8 176 42 246 32 64 92 120 148 120s116-56 148-120c34-70 44-154 42-246"/><path d="M110 346c-16-22-36-18-36 12 0 42 14 96 34 104 10 4 16-4 15-16M490 346c16-22 36-18 36 12 0 42-14 96-34 104-10 4-16-4-15-16"/><path d="M88 362c2 28 8 56 16 72M512 362c-2 28-8 56-16 72" stroke="#c9bfae"/><path d="M160 322c22-22 62-28 98-14M440 322c-22-22-62-28-98-14" stroke-width="9" stroke="#a89c8a"/><path d="M168 362c20-22 62-24 84 2-24 16-62 16-84-2zM432 362c-20-22-62-24-84 2 24 16 62 16 84-2z"/><circle cx="211" cy="359" r="12" fill="#8d8273"/><circle cx="389" cy="359" r="12" fill="#8d8273"/><path d="M172 384c20 14 54 15 76 3M428 384c-20 14-54 15-76 3M276 340c4 40-4 80-18 112M324 340c-4 40 4 80 18 112" stroke="#c9bfae"/><path d="M258 452c-16 10-12 32 8 32 10 0 14-4 20-2 8 6 20 6 28 0 6-2 10 2 20 2 20 0 24-22 8-32"/><path d="M291 496v18M309 496v18M236 482c-16 18-26 42-28 64M364 482c16 18 26 42 28 64" stroke="#c9bfae"/><path d="M236 548c22-10 42-20 54-18 6 1 14 1 20 0 12-2 32 8 54 18-20 22-42 32-64 32s-44-10-64-32z"/><path d="M236 548c34 6 94 6 128 0"/><path d="M272 602c18 8 38 8 56 0" stroke="#c9bfae"/></svg>`);
+// 預設位置只是大概，單位是底圖寬、高的百分比；兩個點＝左右成對
+const at=(x,y,two)=>two?[[x,y],[100-x,y]]:[[x,y]];
+const P0={天庭:at(50,26),中正:at(50,34),印堂:at(50,42),日角:at(62,30),月角:at(38,30),驛馬:at(77,34,1),福堂:at(68,37,1),眉心:at(65,41,1),天倉:at(79,41,1),奸門:at(76,48,1),山根:at(50,47),年壽:at(50,54),準頭:at(50,61),淚堂:at(64,52,1),顴骨:at(71,58,1),命門:at(81,54,1),法令:at(64,68,1),耳:at(86,53,1),人中:at(50,66),仙庫:at(56,67,1),水星:at(50,72),地庫:at(64,82,1),承漿:at(50,78.5),地閣:at(50,86),額:at(50,28),眼:at(65,47,1),田宅宮:at(65,44,1)};
+const SETS={
+ '36':{t:'三十六宮',l:C.find(c=>c.id==='q5').s.slice(1).map((s,i)=>({n:s.t,to:'q5-'+(i+2)}))},
+ '12':{t:'十二宮',l:[['命宮','印堂'],['兄弟宮','眉心'],['夫妻宮','奸門'],['子女宮','淚堂'],['田宅宮'],['官祿宮','中正'],['財帛宮','準頭'],['疾厄宮','山根'],['遷移宮','驛馬'],['福德宮','福堂'],['奴僕宮','地庫'],['父母宮','日角','月角']].map(([n,r,r2])=>({n,r,r2,to:'q9-'+(C.find(c=>c.id==='q9').s.findIndex(s=>s.t===n)+1)}))},
+ 'm':{t:'五官',l:[['耳','','er'],['額','','e'],['印堂','','yin'],['眉','眉心','mei'],['眼','','yan'],['鼻','準頭','biquan'],['顴','顴骨','biquan'],['人中','','renzhong'],['法令','','faling'],['口','水星','kou'],['地閣','','dige']].map(([n,r,to])=>({n,r,to}))}
+};
+let MAP={p:{},mid:50},FACE='',adj=false,mset='36',msel='',link=true,solo=false;
+const pos=o=>MAP.p[o.n]||(o.r2?[...(MAP.p[o.r]||P0[o.r]),...(MAP.p[o.r2]||P0[o.r2])]:o.r?MAP.p[o.r]||P0[o.r]:P0[o.n]);
+const loadMap=(k,v)=>{if(k==='_map')MAP=v?JSON.parse(v):{p:{},mid:50};if(k==='_face')FACE=v||''};
+const saveMap=()=>put('_map',JSON.stringify(MAP));
+// 閱讀時的小圖：只亮這一個部位
+function mini(c,s){
+  const k=c.id==='q5'?'36':c.id==='q9'?'12':'',o=k&&SETS[k].l.find(o=>o.n===s.t);if(!o)return '';
+  return `<a class="card mini" href="#map-${k}-${encodeURIComponent(o.n)}" aria-label="在臉圖上看${o.n}"><span class="fm"><img src="${FACE||FACE0}" alt="">${pos(o).map(p=>`<i style="left:${p[0]}%;top:${p[1]}%"></i>`).join('')}</span></a>`;
+}
+function drawMap(k,n){
+  if(SETS[k])mset=k;if(n!=null)msel=n;
+  const S=SETS[mset];
+  setHead(false,'臉圖');side('');document.title='臉圖';editBtn('map');
+  document.body.classList.toggle('adjm',adj);
+  tabs.hidden=false;tabs.className='';tabs.style.gridTemplateColumns='repeat(3,1fr)';
+  const tb=['36','12','m'].map(k=>[k,SETS[k]]).map(([k,s])=>`<a href="#map-${k}"${k===mset?' aria-current="true"':''}>${s.t}</a>`).join('');
+  tabs.innerHTML=tb;sub.innerHTML='<h2>臉圖</h2>'+tb;
+  main.innerHTML=`<div class="mapwrap${adj?' adj':''}"><div class="card fbox"><div class="fm" id="fm"><img src="${FACE||FACE0}" alt="正面人臉圖" draggable="false">${adj?'<div id="mid"><b title="拖這裡移動左右對稱的中線">↔</b></div>':''}</div></div><div class="mside">${adj?`<p class="note" id="said" role="status">拖標籤到正確位置，會自動存</p>
+<div class="pad"><strong id="who"></strong><button type="button" data-m="0,-1" aria-label="往上">↑</button><button type="button" data-m="0,1" aria-label="往下">↓</button><button type="button" data-m="-1,0" aria-label="往左">←</button><button type="button" data-m="1,0" aria-label="往右">→</button></div>
+<div class="lks"><label class="lk"><input type="checkbox" id="lk"${link?' checked':''}> 左右一起動</label><label class="lk"><input type="checkbox" id="solo"${solo?' checked':''}> 只顯示這一個</label></div>`:''}
+<div class="names">${S.l.map(o=>`<button type="button" data-n="${o.n}">${o.n}</button>`).join('')}</div>
+${adj?`<div class="maptool"><label class="up">換底圖<input type="file" id="up" accept="image/*" hidden></label>${FACE?'<button type="button" id="face0">用回預設底圖</button>':''}<button type="button" id="mapok">完成</button></div>`:`<p class="note">點名稱或圖上的標籤，再按一次就看講義內容。</p>`}</div></div>`;
+  pins();measure();
+  if(adj){
+    $('lk').onchange=e=>link=e.target.checked;$('solo').onchange=e=>{solo=e.target.checked;pins()};
+    $('mapok').onclick=()=>{adj=false;drawMap()};
+    if($('face0'))$('face0').onclick=()=>{put('_face','');drawMap()};
+    $('up').onchange=e=>{const f=e.target.files[0];if(f)newFace(f)};
+  }
+}
+function pins(){
+  const f=$('fm'),S=SETS[mset];if(!f)return;
+  f.querySelectorAll('.pin').forEach(e=>e.remove());
+  S.l.forEach(o=>(adj&&solo&&msel&&o.n!==msel)||pos(o).forEach((p,i)=>{
+    const e=document.createElement('button');e.type='button';e.className='pin'+(o.n===msel?' on':'')+(p[0]<MAP.mid-3?' l':'');e.dataset.n=o.n;e.dataset.i=i;
+    e.style.left=p[0]+'%';e.style.top=p[1]+'%';e.innerHTML=`<i></i><span>${o.n}</span>`;e.setAttribute('aria-label',o.n);f.append(e);
+  }));
+  if($('mid'))$('mid').style.left=MAP.mid+'%';
+  if($('who'))$('who').textContent=msel||'先點一個名稱';
+  main.querySelectorAll('.names button').forEach(b=>{const on=b.dataset.n===msel;b.setAttribute('aria-pressed',on);const l=b.parentNode;if(on&&l.scrollWidth>l.clientWidth)l.scrollLeft=b.offsetLeft-l.offsetLeft-l.clientWidth/2+b.offsetWidth/2});
+}
+const clamp=v=>Math.round(Math.min(99.5,Math.max(.5,v))*100)/100;
+function move(n,i,x,y){
+  const o=SETS[mset].l.find(o=>o.n===n),p=clone(pos(o));p[i]=[clamp(x),clamp(y)];
+  if(link&&p.length===2)p[1-i]=[clamp(2*MAP.mid-x),clamp(y)];
+  MAP.p[n]=p;
+}
+// 拖拉：抓住時記下手指和點的距離，點不會跳到手指底下
+main.addEventListener('pointerdown',e=>{
+  if(!adj||!$('fm')||!e.target.closest('#fm'))return;
+  const box=$('fm').getBoundingClientRect(),pin=e.target.closest('.pin'),mid=e.target.closest('#mid');
+  const pct=v=>[(v.clientX-box.left)/box.width*100,(v.clientY-box.top)/box.height*100],[sx,sy]=pct(e);
+  if(pin||mid){
+    e.preventDefault();
+    const n=pin&&pin.dataset.n,i=pin&&+pin.dataset.i;if(pin)msel=n;
+    const s=pin?pos(SETS[mset].l.find(o=>o.n===n))[i]:[MAP.mid,0];let moved=false;pins();
+    const mv=v=>{const [x,y]=pct(v);if(!moved&&Math.hypot(v.clientX-e.clientX,v.clientY-e.clientY)<3)return;moved=true;if(pin)move(n,i,s[0]+x-sx,s[1]+y-sy);else MAP.mid=clamp(s[0]+x-sx);pins()};
+    const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(moved)saveMap()};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  }else if(msel){                       // 先選名稱，再點臉上的位置
+    const o=SETS[mset].l.find(o=>o.n===msel);if(!o)return;const p=pos(o);
+    move(msel,p.length>1&&Math.abs(p[1][0]-sx)<Math.abs(p[0][0]-sx)?1:0,sx,sy);pins();saveMap();
+  }
+});
+main.addEventListener('click',e=>{
+  if(!$('fm'))return;
+  const b=e.target.closest('[data-n]'),m=e.target.closest('[data-m]');
+  if(m&&msel){const [dx,dy]=m.dataset.m.split(',').map(Number),o=SETS[mset].l.find(o=>o.n===msel);if(!o)return;const p=pos(o),i=0;move(msel,i,p[i][0]+dx*.3,p[i][1]+dy*.3);pins();saveMap();return}
+  if(!b)return;
+  if(!adj&&b.dataset.n===msel){location.hash=SETS[mset].l.find(o=>o.n===msel).to;return}
+  msel=b.dataset.n;pins();
+});
+async function newFace(f){
+  try{
+    const im=await createImageBitmap(f),w=Math.min(900,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);
+    let q=.86,d;do{d=c.toDataURL('image/jpeg',q);q-=.12}while(d.length>7e5&&q>.3);
+    if(d.length>9e5){say('這張圖太大，換一張小一點的');return}
+    put('_face',d);drawMap();say('底圖換好了，請重新對一下位置');
+  }catch{say('這個檔案讀不到，請用 JPG 或 PNG')}
+}
 
 const ro=new ResizeObserver(measure);ro.observe($('head'));
 addEventListener('hashchange',route);
